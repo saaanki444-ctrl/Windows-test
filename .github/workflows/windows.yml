@@ -1,0 +1,19 @@
+
+name: Windows Testing
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 300
+
+    steps:
+      - name: Show Windows version
+        run: |
+          systeminfo
+          Get-ComputerInfo |
+            Select-Object WindowsProductName,
+                          WindowsVersion
+        shell: powershell
